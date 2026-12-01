@@ -1,26 +1,79 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-navy: #092C45;
+  --color-turquoise: #16B8C4;
+  --color-aqua: #8DDCE0;
+  --color-silver: #C5D0D8;
+  --color-white: #FFFFFF;
+  --color-surface: #F7FAFC;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: var(--color-navy);
+  --color-turquoise: var(--color-turquoise);
+  --color-aqua: var(--color-aqua);
+  --color-silver: var(--color-silver);
+  --color-white: var(--color-white);
+  --color-surface: var(--color-surface);
+  --font-sans: var(--font-ibm-plex-arabic), sans-serif;
+  --font-latin: var(--font-manrope), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  letter-spacing: 0;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-white);
+  color: var(--color-navy);
+  font-family: var(--font-ibm-plex-arabic), sans-serif;
+  letter-spacing: 0;
+  line-height: 1.7;
+  overflow-x: clip;
+}
+
+.font-latin {
+  font-family: var(--font-manrope), sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Layered Deep Ocean Navy surface with restrained atmospheric aqua illumination */
+.navy-layered {
+  background-color: #092C45;
+  background-image:
+    radial-gradient(
+      900px circle at 12% 18%,
+      rgba(22, 184, 196, 0.14),
+      transparent 55%
+    ),
+    radial-gradient(
+      700px circle at 88% 85%,
+      rgba(141, 220, 224, 0.09),
+      transparent 55%
+    ),
+    linear-gradient(160deg, #072236 0%, #092C45 48%, #0C3654 100%);
+}
+
+/* Subtle architectural grid texture for Coverage section */
+.architectural-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(197, 208, 216, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(197, 208, 216, 0.24) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
